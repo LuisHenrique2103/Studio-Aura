@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Aura</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0a0a0a;--white:#fafafa;--gray:#f2f0ed;--mid:#888;--font-display:'Cormorant Garamond',serif;--font-body:'Montserrat',sans-serif}
+body{font-family:var(--font-body);background:var(--white);color:var(--black);overflow-x:hidden}
+.announcement{background:var(--black);color:var(--white);text-align:center;padding:10px;font-size:11px;letter-spacing:3px;font-weight:500}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid #e8e6e3;position:sticky;top:0;background:var(--white);z-index:100}
+.nav-logo{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;color:var(--black);font-weight:500;transition:opacity 0.2s}
+.nav-links a:hover{opacity:0.5}
+.nav-cta{font-size:10px;letter-spacing:2px;text-transform:uppercase;background:var(--black);color:var(--white);padding:12px 24px;text-decoration:none;font-weight:500;transition:background 0.2s}
+.nav-cta:hover{background:#333}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:88vh}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:80px 64px;background:var(--white)}
+.hero-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--mid);margin-bottom:24px;font-weight:500}
+.hero-title{font-family:var(--font-display);font-size:72px;font-weight:300;line-height:1.05;margin-bottom:28px;letter-spacing:-1px}
+.hero-title strong{font-weight:600}
+.hero-sub{font-size:12px;letter-spacing:1px;line-height:1.9;color:#555;max-width:340px;margin-bottom:40px;font-weight:300}
+.btn-primary{display:inline-block;background:var(--black);color:var(--white);padding:16px 36px;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:700;transition:background 0.2s;font-family:var(--font-body)}
+.btn-primary:hover{background:#333}
+.btn-outline{display:inline-block;border:1px solid var(--black);color:var(--black);padding:15px 36px;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:700;margin-left:12px;transition:all 0.2s;font-family:var(--font-body)}
+.btn-outline:hover{background:var(--black);color:var(--white)}
+.hero-image{background:#d4c9bc;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:40px;background:linear-gradient(160deg,#c9bdb0 0%,#b5a598 50%,#9e8f82 100%)}
+.hero-image-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.6);font-weight:500}
+
+.ticker{background:var(--black);color:var(--white);padding:14px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:ticker 22s linear infinite}
+.ticker-inner span{font-size:10px;letter-spacing:4px;text-transform:uppercase;font-weight:300;padding:0 48px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.section{padding:100px 48px}
+.section-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--mid);margin-bottom:16px;font-weight:500}
+.section-title{font-family:var(--font-display);font-size:52px;font-weight:300;letter-spacing:-0.5px;line-height:1.1;margin-bottom:48px}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e0ddd9;margin-top:60px}
+.service-card{background:var(--white);padding:48px 36px;transition:background 0.3s;cursor:default}
+.service-card:hover{background:var(--black);color:var(--white)}
+.service-card:hover .service-num{color:rgba(255,255,255,0.15)}
+.service-card:hover .service-cta{border-color:rgba(255,255,255,0.4);color:var(--white)}
+.service-num{font-family:var(--font-display);font-size:48px;font-weight:300;color:#d4d0ca;margin-bottom:20px;transition:color 0.3s}
+.service-name{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.service-desc{font-size:12px;line-height:1.9;color:inherit;opacity:0.65;font-weight:300;margin-bottom:28px}
+.service-cta{font-size:9px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--black);padding-bottom:2px;color:inherit;font-weight:500;transition:all 0.3s;display:inline-block}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--gray)}
+.about-image{background:linear-gradient(160deg,#bfb3a8,#a89585);min-height:520px;display:flex;align-items:flex-end;padding:40px}
+.about-image-label{font-size:9px;letter-spacing:3px;color:rgba(255,255,255,0.55);text-transform:uppercase}
+.about-text{padding:80px 64px;display:flex;flex-direction:column;justify-content:center}
+.about-body{font-size:13px;line-height:2;color:#555;font-weight:300;margin-bottom:24px}
+
+.courses{background:var(--black);color:var(--white);padding:100px 48px}
+.courses .section-label{color:rgba(255,255,255,0.35)}
+.courses .section-title{color:var(--white)}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.course-card{border:1px solid rgba(255,255,255,0.1);padding:40px 32px;transition:border-color 0.3s}
+.course-card:hover{border-color:rgba(255,255,255,0.45)}
+.course-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px;font-weight:500}
+.course-name{font-family:var(--font-display);font-size:28px;font-weight:300;margin-bottom:16px;line-height:1.2}
+.course-desc{font-size:12px;line-height:1.9;color:rgba(255,255,255,0.45);font-weight:300;margin-bottom:32px}
+.course-price{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.65);font-weight:500}
+.btn-white{display:inline-block;border:1px solid rgba(255,255,255,0.25);color:var(--white);padding:14px 32px;font-size:9px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-weight:700;margin-top:48px;transition:all 0.3s;font-family:var(--font-body)}
+.btn-white:hover{background:var(--white);color:var(--black)}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:240px 240px;gap:2px}
+.gallery-item{overflow:hidden}
+.gallery-item:nth-child(1){grid-column:span 2}
+.gallery-item:nth-child(6){grid-column:span 2}
+.gallery-bg{width:100%;height:100%;transition:transform 0.5s}
+.gallery-item:hover .gallery-bg{transform:scale(1.05)}
+.g1{background:linear-gradient(135deg,#c4b5a8,#a89585)}
+.g2{background:linear-gradient(135deg,#b8c4c0,#8fa89e)}
+.g3{background:linear-gradient(135deg,#ccc0b5,#b0a095)}
+.g4{background:linear-gradient(135deg,#bab0a8,#9e9088)}
+.g5{background:linear-gradient(135deg,#c8bdb5,#b0a298)}
+.g6{background:linear-gradient(135deg,#b5bfc4,#8fa0a8)}
+.g7{background:linear-gradient(135deg,#c0b8b0,#a89890)}
+.g8{background:linear-gradient(135deg,#bfc5c0,#a0aea8)}
+.g9{background:linear-gradient(135deg,#cac0b8,#b2a49a)}
+.g10{background:linear-gradient(135deg,#b8c0bc,#9aaba5)}
+
+.contact{padding:100px 48px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-info p{font-size:13px;line-height:2;color:#555;font-weight:300;margin-bottom:32px}
+.contact-detail{margin-bottom:20px}
+.contact-detail-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--mid);font-weight:500;margin-bottom:4px}
+.contact-detail-value{font-size:14px;font-weight:400;color:var(--black)}
+.contact-form{display:flex;flex-direction:column;gap:0}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#e0ddd9;margin-bottom:1px}
+.form-row.full{grid-template-columns:1fr}
+.form-field{background:var(--white);padding:0}
+.form-field input,.form-field textarea,.form-field select{width:100%;padding:20px 24px;font-size:12px;font-family:var(--font-body);border:none;outline:none;color:var(--black);background:transparent;letter-spacing:0.5px;font-weight:300}
+.form-field textarea{min-height:120px;resize:none}
+.form-field input::placeholder,.form-field textarea::placeholder{color:#aaa;letter-spacing:1px;font-size:11px;text-transform:uppercase}
+.form-submit{background:var(--black);color:var(--white);border:none;padding:18px 36px;font-size:10px;letter-spacing:3px;text-transform:uppercase;font-family:var(--font-body);font-weight:700;cursor:pointer;transition:background 0.2s;margin-top:1px;align-self:flex-start}
+.form-submit:hover{background:#333}
+
+.faq-section{padding:80px 48px;background:var(--gray)}
+.faq-inner{max-width:800px;margin:0 auto}
+.faq-item{border-bottom:1px solid #d8d5d0;padding:28px 0;cursor:pointer}
+.faq-q{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.faq-icon{font-size:22px;font-weight:300;font-family:var(--font-display);transition:transform 0.3s;line-height:1}
+.faq-a{font-size:13px;line-height:1.9;color:#666;font-weight:300;max-height:0;overflow:hidden;transition:max-height 0.4s ease,margin-top 0.3s}
+.faq-item.open .faq-a{max-height:200px;margin-top:18px}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+footer{background:var(--black);color:var(--white);padding:60px 48px 36px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-logo{font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:16px}
+.footer-tagline{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:0.5px;line-height:1.9;font-weight:300}
+.footer-col h4{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px;font-weight:500}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:12px;color:rgba(255,255,255,0.6);text-decoration:none;font-weight:300;transition:opacity 0.2s}
+.footer-col a:hover{opacity:0.35}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:1px}
+.social-links{display:flex;gap:24px}
+.social-links a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);text-decoration:none;font-weight:500;transition:color 0.2s}
+.social-links a:hover{color:var(--white)}
+</style>
+</head>
+<body>
+
+<div class="announcement">Novo serviço disponível — Brow Lamination · Reserve já o seu horário</div>
+
+<nav>
+  <div class="nav-logo">Studio Aura</div>
+  <ul class="nav-links">
+    <li><a href="#home">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Agendar</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Estúdio de Beleza · Porto, Portugal</p>
+    <h1 class="hero-title">Beleza <br>que <strong>transforma</strong><br>o olhar</h1>
+    <p class="hero-sub">Técnicas exclusivas de design de sobrancelhas, extensão e lifting de cílios realizadas com precisão e cuidado.</p>
+    <div>
+      <a href="#servicos" class="btn-primary">Ver Serviços</a>
+      <a href="#contato" class="btn-outline">Agendar</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <span class="hero-image-label">Substitua pela foto do estúdio</span>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Design de Sobrancelhas</span><span>·</span>
+    <span>Extensão de Cílios</span><span>·</span>
+    <span>Lash Lift</span><span>·</span>
+    <span>Brow Lamination</span><span>·</span>
+    <span>Cursos Profissionais</span><span>·</span>
+    <span>Studio Aura</span><span>·</span>
+    <span>Design de Sobrancelhas</span><span>·</span>
+    <span>Extensão de Cílios</span><span>·</span>
+    <span>Lash Lift</span><span>·</span>
+    <span>Brow Lamination</span><span>·</span>
+    <span>Cursos Profissionais</span><span>·</span>
+    <span>Studio Aura</span><span>·</span>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="section" style="padding-bottom:0">
+  <p class="section-label">O que fazemos</p>
+  <h2 class="section-title">Nossos<br>Serviços</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Design de Sobrancelhas</div>
+      <p class="service-desc">Mapeamento preciso e design personalizado para realçar a harmonia do seu rosto.</p>
+      <div class="service-cta">Saber mais</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Extensão de Cílios</div>
+      <p class="service-desc">Técnicas volume russo e fio a fio para um olhar marcante e natural ao mesmo tempo.</p>
+      <div class="service-cta">Saber mais</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">Lash Lift & Tint</div>
+      <p class="service-desc">Levantamento e coloração dos cílios naturais. Resultado que dura até 8 semanas.</p>
+      <div class="service-cta">Saber mais</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-name">Brow Lamination</div>
+      <p class="service-desc">Sobrancelhas alinhadas, penteadas e volumosas sem precisar de maquiagem diária.</p>
+      <div class="service-cta">Saber mais</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-name">Remoção & Manutenção</div>
+      <p class="service-desc">Retoques e remoção segura de extensões com produtos de alta qualidade.</p>
+      <div class="service-cta">Saber mais</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-name">Pacotes Especiais</div>
+      <p class="service-desc">Combine serviços e economize. Ideal para o look completo em uma única visita.</p>
+      <div class="service-cta">Ver pacotes</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="about">
+  <div class="about-image">
+    <span class="about-image-label">Substitua pela foto da fundadora</span>
+  </div>
+  <div class="about-text">
+    <p class="section-label">Nossa história</p>
+    <h2 class="section-title" style="font-size:40px">Sobre o<br>Estúdio</h2>
+    <p class="about-body">O Studio Aura nasceu da paixão por realçar a beleza natural de cada pessoa. Com anos de experiência e formação contínua nas técnicas mais avançadas do mercado, o estúdio tornou-se referência em Porto.</p>
+    <p class="about-body">Cada atendimento é único. Cada detalhe importa. A nossa missão é que cada cliente saia se sentindo a melhor versão de si mesma.</p>
+    <a href="#contato" class="btn-primary">Agendar consulta</a>
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section id="cursos" class="courses">
+  <p class="section-label">Educação</p>
+  <h2 class="section-title">Cursos &<br>Formações</h2>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-tag">Online · Iniciante</div>
+      <h3 class="course-name">Fundamentos de Design de Sobrancelhas</h3>
+      <p class="course-desc">Do zero ao profissional. Aprenda mapeamento, pigmentação e técnicas de acabamento.</p>
+      <div class="course-price">A partir de €197</div>
+    </div>
+    <div class="course-card">
+      <div class="course-tag">Online · Intermediário</div>
+      <h3 class="course-name">Extensão de Cílios Volume Russo</h3>
+      <p class="course-desc">Técnica avançada de aplicação em leque. Inclui material didático e certificado.</p>
+      <div class="course-price">A partir de €297</div>
+    </div>
+    <div class="course-card">
+      <div class="course-tag">Presencial · Avançado</div>
+      <h3 class="course-name">Formação Completa Lash Artist</h3>
+      <p class="course-desc">Programa intensivo com prática supervisionada. Torna-se lash artist certificada.</p>
+      <div class="course-price">A partir de €597</div>
+    </div>
+  </div>
+  <a href="#" class="btn-white">Ver todos os cursos</a>
+</section>
+
+<!-- GALERIA -->
+<section style="padding:0;overflow:hidden">
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="gallery-bg g1" style="height:100%"></div></div>
+    <div class="gallery-item"><div class="gallery-bg g2" style="height:100%"></div></div>
+    <div class="gallery-item"><div class="gallery-bg g3" style="height:100%"></div></div>
+    <div class="gallery-item"><div class="gallery-bg g4" style="height:100%"></div></div>
+    <div class="gallery-item"><div class="gallery-bg g5" style="height:100%"></div></div>
+    <div class="gallery-item"><div class="gallery-bg g6" style="height:100%"></div></div>
+    <div class="gallery-item"><div class="gallery-bg g7" style="height:100%"></div></div>
+    <div class="gallery-item"><div class="gallery-bg g8" style="height:100%"></div></div>
+    <div class="gallery-item"><div class="gallery-bg g9" style="height:100%"></div></div>
+    <div class="gallery-item"><div class="gallery-bg g10" style="height:100%"></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <p class="section-label" style="text-align:center">Dúvidas</p>
+    <h2 class="section-title" style="text-align:center;font-size:40px;margin-bottom:48px">Perguntas<br>Frequentes</h2>
+    <div class="faq-item open" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Quanto tempo dura a extensão de cílios?<span class="faq-icon">+</span></div>
+      <div class="faq-a">A extensão de cílios dura em média entre 3 a 5 semanas, dependendo do ciclo capilar de cada pessoa e dos cuidados realizados. Recomendamos manutenção a cada 3 semanas para manter o efeito.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Como me preparo para o atendimento?<span class="faq-icon">+</span></div>
+      <div class="faq-a">Chegue sem maquiagem nos olhos e com os cílios limpos e secos. Evite usar máscara de cílios no dia do atendimento. Após a aplicação, evite molhar a área por 24 horas.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Os cursos têm certificado?<span class="faq-icon">+</span></div>
+      <div class="faq-a">Sim! Todos os nossos cursos incluem certificado de conclusão emitido pelo Studio Aura. Os cursos presenciais incluem também prática supervisionada com modelos reais.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Qual a política de cancelamento?<span class="faq-icon">+</span></div>
+      <div class="faq-a">Cancelamentos com mais de 24h de antecedência são totalmente gratuitos. Cancelamentos com menos de 24h estão sujeitos a uma taxa de 50% do valor do serviço.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contact">
+  <div class="contact-info">
+    <p class="section-label">Fale connosco</p>
+    <h2 class="section-title" style="font-size:44px">Agende o seu<br>atendimento</h2>
+    <p>Escolha o serviço, o dia e o horário que melhor se encaixam na sua rotina. Responderemos em até 24 horas.</p>
+    <div class="contact-detail">
+      <div class="contact-detail-label">Localização</div>
+      <div class="contact-detail-value">Porto, Portugal</div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-label">Email</div>
+      <div class="contact-detail-value">hello@studioaura.pt</div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-label">Instagram</div>
+      <div class="contact-detail-value">@studioaura.pt</div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-label">Horário</div>
+      <div class="contact-detail-value">Seg – Sáb · 09h às 19h</div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-field"><input type="text" placeholder="Nome"></div>
+      <div class="form-field"><input type="email" placeholder="Email"></div>
+    </div>
+    <div class="form-row full">
+      <div class="form-field">
+        <select style="width:100%;padding:20px 24px;font-size:11px;font-family:'Montserrat',sans-serif;border:none;outline:none;color:#aaa;background:transparent;letter-spacing:1px;text-transform:uppercase;appearance:none">
+          <option value="" disabled selected>Selecione o serviço</option>
+          <option>Design de Sobrancelhas</option>
+          <option>Extensão de Cílios</option>
+          <option>Lash Lift & Tint</option>
+          <option>Brow Lamination</option>
+          <option>Pacotes Especiais</option>
+          <option>Informação sobre Cursos</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row full">
+      <div class="form-field"><textarea placeholder="Mensagem ou preferência de horário"></textarea></div>
+    </div>
+    <button class="form-submit">Enviar mensagem</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Studio Aura</div>
+      <p class="footer-tagline">Estúdio de beleza especializado<br>em cílios e sobrancelhas.<br>Porto, Portugal.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#home">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#">Design de Sobrancelhas</a></li>
+        <li><a href="#">Extensão de Cílios</a></li>
+        <li><a href="#">Lash Lift</a></li>
+        <li><a href="#">Brow Lamination</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Siga-nos</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Studio Aura. Todos os direitos reservados.</span>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#contato">Agendar</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
